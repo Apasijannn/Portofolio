@@ -1,0 +1,7 @@
+/* Wet ink. The arrow is the browser's own cursor (a picture, its tip at 2 3), so it is never late.
+   Only the wet line behind it and the blot of a click are drawn by index.ts. */
+.ink-cursor { cursor: url('./assets/arrow.png?inline') 2 3, default; cursor: image-set(url('./assets/arrow.png?inline') 1x, url('./assets/arrow@2x.png?inline') 2x) 2 3, default; }
+.ink-cursor :is(a, button) { cursor: url('./assets/link.png?inline') 2 3, pointer; cursor: image-set(url('./assets/link.png?inline') 1x, url('./assets/link@2x.png?inline') 2x) 2 3, pointer; }
+.ink-cursor :is(a, button):active { cursor: url('./assets/press.png?inline') 2 3, pointer; cursor: image-set(url('./assets/press.png?inline') 1x, url('./assets/press@2x.png?inline') 2x) 2 3, pointer; }
+
+.trail { position: fixed; z-index: 9; left: 0; top: 0; pointer-events: none; mix-blend-mode: difference; } /* paper on ink, ink on paper */

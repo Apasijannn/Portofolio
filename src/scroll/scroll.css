@@ -1,0 +1,119 @@
+/* Ink and two koi. Two tones, ink and paper, and one red for the seal and Kuro's scarf.
+   Hand-lettered Protest Revolution for the big words, Figtree for everything one has to read. */
+:root { --ink: #131210; --paper: #f0ece3; --soft: #b4b0a6; --display: 'Protest Revolution', 'Figtree Variable', sans-serif; --out: cubic-bezier(.16, 1, .3, 1); --side: max(24px, 100vw / 18, 50vw - 1000px);
+  --p: clamp(.94px, .5px + 100vw / 2880, 1.4px); /* one drawn pixel for text: 1px on a window 1440 wide */
+  --u: min(100vw / 1440, 100svh / 860); /* one drawn pixel for a full screen: fits its width and its height */
+  --t: max(14px, 18 * var(--u)); --bar: 72px; --pad: clamp(72px, 9vw, 180px); }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: var(--ink); scrollbar-color: #6b675f var(--ink); -webkit-text-size-adjust: 100%; }
+body { margin: 0; }
+#page { position: relative; isolation: isolate; overflow: clip; background: var(--ink); color: var(--paper); font: 400 calc(18 * var(--p))/1.5 'Figtree Variable', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4, p, ul { margin: 0; padding: 0; } ul { list-style: none; } i { font-style: normal; }
+h1, h2 { font: 400 clamp(58px, 8.05vw, 170px)/.95 var(--display); text-wrap: balance; }
+a { color: inherit; text-decoration: none; } a:hover { text-decoration: underline; text-underline-offset: 6px; }
+button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+:is(a, button, video):focus-visible { outline: 3px solid #4f7fd6; outline-offset: 4px; }
+[hidden] { display: none !important; }
+.soft { color: var(--soft); }
+
+.sec { position: relative; padding: var(--pad) var(--side) 0; }
+
+/* the menu takes the opposite tone of whatever lies under it */
+#bar { position: fixed; z-index: 2; inset: 0 0 auto; height: var(--bar); padding: 0 var(--side); display: flex; align-items: center; justify-content: space-between; mix-blend-mode: difference; pointer-events: none; transition: translate .45s var(--out); }
+#bar.is-away:not(:focus-within) { translate: 0 -100%; }
+#bar a { pointer-events: auto; } .bar__name { display: flex; align-items: center; min-height: 44px; } .logo { display: block; height: 32px; width: auto; }
+#bar nav { display: flex; gap: 40px; font-weight: 500; } #bar nav a { padding: 10px 0; } #bar a[aria-current] { text-decoration: underline 2px; text-underline-offset: 8px; }
+
+/* A full screen, used twice: words on the left, Kuro in the middle of the right half. On an upright screen Kuro gets whatever the words leave free.
+   Everything is measured from the window, so nothing is cut off on any of them. */
+#top, #contact { position: relative; height: calc(var(--off, 0px) + 100svh); font-size: var(--t); }
+.text { position: absolute; left: var(--side); top: calc(var(--off, 0px) + var(--bar)); bottom: 0; padding-bottom: calc(40 * var(--u)); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
+.stage { position: absolute; inset: calc(var(--off, 0px) + var(--bar)) 0 0 50%; container-type: size; }
+.kuro { position: absolute; left: 50%; top: 50%; width: min(112cqw, 122cqh); aspect-ratio: 1; translate: -50% -50%; }
+.kuro canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity .7s ease-out; }
+.kuro.is-3d canvas { opacity: 1; }
+.kuro > img { position: absolute; inset: 0; margin: auto; width: 68%; height: auto; } .kuro.is-3d > img { display: none; }
+.kuro button { position: absolute; left: 24%; top: 17%; width: 46%; height: 66%; border-radius: 45%; -webkit-tap-highlight-color: transparent; }
+.says { position: absolute; right: max(20px, 50% - min(46cqw, 48cqh)); top: calc(50% - min(45cqw, 47cqh)); font: 400 max(20px, min(5.4cqw, 5.8cqh))/1 var(--display); white-space: nowrap; rotate: -4deg; color: var(--ink); }
+.seal { position: absolute; }
+
+/* banner */
+#top::before { content: ''; position: absolute; z-index: -1; top: 0; left: calc(50% - .528 * var(--wide)); width: var(--wide); height: 120svh; /* its paper ends where the banner ends */ background: url('/assets/ink/top.webp') center / 100% 100%; }
+.who p, .who h1 { mix-blend-mode: difference; } .who__name { position: relative; }
+.who__role { margin-bottom: 1em; font-size: .89em; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+#top { --name: calc(164 * var(--u)); --wide: max(106vw, 192svh); } .who h1 { margin-left: -.025em; font-size: var(--name); line-height: .88; }
+.who__campus { margin-top: 1.5em; font-weight: 600; } .who__open { margin-top: .6em; color: var(--soft); }
+.who .seal { width: calc(.38 * var(--name)); height: calc(.38 * var(--name)); left: calc(2.86 * var(--name)); bottom: calc(.16 * var(--name)); }
+.feed { position: absolute; right: var(--side); bottom: calc(26 * var(--u)); color: var(--soft); font-size: max(14px, .94em); }
+
+/* the pond: one sheet of water under the whole page, above its ink and paper, below its words, covers and Kuro */
+.water { position: absolute; inset: 0; overflow: hidden; pointer-events: none; } .water > * { position: absolute; left: 0; top: 0; }
+.water svg { width: 230px; height: 230px; opacity: 0; } .water i { left: -6px; top: -6px; width: 12px; height: 12px; background: var(--paper); box-shadow: 0 0 0 2.5px var(--ink); border-radius: 55% 45% 60% 40%; opacity: 0; transition: opacity .2s; }
+
+.who__go { margin-top: 2em; display: flex; gap: .8em; }
+.panel { position: relative; display: flex; align-items: center; justify-content: center; height: max(46px, 3.2em); padding: 0 1.8em; font-size: 1.05em; font-weight: 600; white-space: nowrap; transition: translate .4s var(--out); }
+.panel > svg { position: absolute; inset: 0; width: 100%; height: 100%; } .panel span { position: relative; } .panel--solid span { color: var(--ink); }
+.panel:hover { text-decoration: none; translate: 0 -3px; } .panel:active { translate: 0 1px; }
+
+/* the strip of words */
+.belt { height: clamp(90px, 8.3vw, 160px); display: flex; align-items: center; overflow: hidden; }
+.belt > div { display: flex; flex: none; font: 400 clamp(38px, 3.75vw, 78px)/1 var(--display); text-transform: uppercase; white-space: nowrap; animation: belt 56s linear infinite; } .belt:hover > div { animation-play-state: paused; }
+.belt p { display: flex; gap: 72px; padding-right: 72px; }
+@keyframes belt { to { transform: translateX(-50%); } }
+
+/* projects: ink covers; one opens in place and its ink clears */
+#projects { min-height: min(57vw, 1180px); }
+.games { margin-top: calc(66 * var(--p)); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3.3vw, 66px); }
+.game { position: relative; display: flex; flex-direction: column; } .game img { display: block; width: 100%; height: auto; transition: translate .9s var(--out), rotate .9s var(--out); } .game .afloat { translate: 0 -7px; rotate: -.7deg; }
+.game h3 { margin-top: 20px; font-size: clamp(20px, 1.8vw, 34px); line-height: 1.2; font-weight: 600; letter-spacing: -.01em; } .game .soft { margin-top: 6px; }
+.game button, .shut { display: flex; align-items: center; gap: 12px; font-weight: 600; } .game__go { margin-top: auto; padding-top: 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; } .game .panel { z-index: 1; padding: 0 1.5em; font-size: 1em; } .game .panel span { display: flex; align-items: center; gap: 10px; }
+.award { position: absolute; z-index: 1; right: 5%; top: 12px; padding: .42em .7em .36em; font: 400 clamp(17px, 1.45vw, 28px)/1 var(--display); color: var(--paper); background: #b0261c; border-radius: 3px 5px 2px 6px; rotate: 3deg; pointer-events: none; } .game button::after { content: ''; position: absolute; inset: 0; } /* the whole card opens it */
+.game button:focus-visible { outline: none; } .game button:focus-visible::after { outline: 3px solid #4f7fd6; outline-offset: 6px; }
+.dot { width: calc(56 * var(--p)); height: calc(56 * var(--p)); display: grid; place-items: center; color: var(--ink); background: url('/assets/ink/dot-paper.webp') center / 100% 100%; transition: rotate .5s var(--out); }
+@media (hover: hover) { .game:hover img:not(.afloat) { translate: 0 -4px; } .game:hover .dot, .shut:hover .dot { rotate: 90deg; } }
+.shut { position: absolute; right: var(--side); top: calc(var(--pad) + 2vw); }
+.story { margin-top: calc(48 * var(--p)); display: grid; grid-template-columns: max(300px, min(58%, (100svh - var(--pad) - 8.05vw - 110px) * 1.718)) minmax(0, 1fr); /* the film fits below the title */ align-items: center; gap: clamp(28px, 3.9vw, 76px); }
+.story__film { position: relative; aspect-ratio: 1340 / 780; } .story__film img { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.story video { position: absolute; left: 2%; top: 3.4%; width: 96%; height: 93.2%; object-fit: cover; }
+.story h3 { font-size: calc(34 * var(--p)); line-height: 1.15; font-weight: 600; letter-spacing: -.015em; outline: none; } .story h3 + p { margin: 6px 0 18px; }
+.story h4 { margin-top: 22px; font-size: inherit; font-weight: 600; } .story h4 + p { margin-top: 4px; }
+.links { display: flex; flex-wrap: wrap; gap: 4px 32px; } .link { padding: 9px 0; font-weight: 600; } .story .links { margin-top: 18px; } .story .link { text-decoration: underline 2px; text-underline-offset: 6px; } .story .link:hover { text-decoration-thickness: 3px; }
+@property --wet { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+@keyframes clear { from { --wet: 0%; } to { --wet: 135%; } }
+.wet { --wet: 135%; mask-image: radial-gradient(circle at 50% 50%, transparent calc(var(--wet) - 34%), #000 var(--wet)); animation: clear 1.8s cubic-bezier(.45, 0, .3, 1) .25s backwards; }
+
+/* skills: names only */
+#skills { scroll-margin-top: 24px; padding-top: 6.25vw; padding-bottom: var(--pad); display: grid; grid-template-columns: 31.7vw 1fr; }
+.cols { padding-top: 18px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.cols h3 { margin-bottom: 14px; color: var(--soft); font-size: inherit; font-weight: 500; } .cols li { padding: 5px 0; font-size: calc(20 * var(--p)); font-weight: 600; line-height: 1.35; }
+
+/* paper again: first the shore, then a full screen of it. The menu goes straight to that screen. */
+#contact { --off: max(170px, 17vw); --wide: max(1000px, 110vw); scroll-margin-top: calc(-1 * var(--off)); color: var(--ink); }
+.shore { position: absolute; z-index: -1; inset: 0; overflow: hidden; background: linear-gradient(var(--ink) 24px, var(--paper) 24px); }
+.shore img { position: absolute; top: 0; left: calc(50% - var(--wide) / 2); width: var(--wide); max-width: none; height: auto; mask-image: linear-gradient(#000 42%, transparent 62%); }
+.shore::after { content: ''; position: absolute; inset: auto 0 0; height: calc(var(--wide) * .2); background: url('/assets/ink/bottom.webp') bottom / var(--wide) auto; } /* the hills always lie at the very end */
+#contact h2 { max-width: 6.3em; font-size: calc(92 * var(--u)); }
+.mail { margin-top: 1.3em; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; font-size: 1.55em; font-weight: 600; } .mail button { min-width: 72px; padding: 9px 0; color: #57534a; font-size: max(14px, .64em); font-weight: 500; text-align: left; } .mail button:hover { text-decoration: underline; text-underline-offset: 6px; }
+.text .links { margin-top: .8em; color: #57534a; } .text .link { font-weight: 500; }
+.stage .seal { width: min(7.5cqw, 8cqh); height: min(7.5cqw, 8cqh); left: calc(50% + min(38cqw, 42cqh)); top: calc(50% + min(24cqw, 26cqh)); }
+
+@media (max-aspect-ratio: 1/1) { /* upright: phones, tablets, narrow windows */
+  :root { --bar: 64px; --t: max(16px, min(4.1vw, 2.1svh)); }
+  #top, #contact { height: auto; min-height: max(600px, calc(var(--off, 0px) + 100svh)); display: flex; flex-direction: column; }
+  .text { position: relative; inset: auto; padding: 0 var(--side); } .stage { position: relative; inset: auto; flex: 1; }
+  #top { --name: min(20.5vw, 12.5svh); height: max(600px, 100svh); } #top::before { inset: 0; width: auto; height: auto; background: var(--paper); } .feed { display: none; }
+  #top .text { padding-bottom: 28px; } #top .stage { order: -1; margin-top: var(--bar); }
+  #top .text::after { content: ''; position: absolute; z-index: -1; inset: 0; background: var(--ink); }
+  #top .text::before { content: ''; position: absolute; z-index: -1; bottom: calc(100% - 1px); left: calc(50% - max(500px, 50vw)); width: max(1000px, 100vw); aspect-ratio: 4; background: url('/assets/ink/bottom.webp') top / 100% auto; mask-image: linear-gradient(#000 70%, transparent); transform: scaleY(-1); }
+  .who p, .who h1 { mix-blend-mode: normal; } .who__role { display: none; } .who__campus { margin-top: 1em; } .who__open { margin-top: .4em; } .who__go { margin-top: 1.5em; }
+  #contact { padding-top: calc(var(--off) + var(--bar) + 16px); justify-content: space-between; } #contact h2 { max-width: 9em; font-size: min(14.5vw, 7.2svh); } #contact .stage { flex: none; height: min(115vw, 51svh); } .mail { column-gap: 14px; font-size: min(1.5em, 5.2vw); } .mail button { min-width: 0; }
+}
+@media (min-aspect-ratio: 1001/1000) and (max-height: 480px) { :root { --bar: 56px; } .who__role { display: none; } .who__go { margin-top: 1.2em; } } /* a phone on its side */
+@media (max-width: 999px) {
+  #bar nav { gap: 20px; font-size: 16px; } .logo { height: 27px; }
+  .story { grid-template-columns: minmax(0, 1fr); } .shut { position: static; margin: 28px 0 0 -6px; }
+  #skills { display: block; } .cols { padding-top: 36px; }
+}
+@media (max-width: 699px) { #bar .wide { display: none; } #projects { min-height: 0; } .games { margin-top: 36px; grid-template-columns: minmax(0, 1fr); gap: 52px; } .game h3 { font-size: 26px; } }
+@media (max-width: 559px) { #contact .links { column-gap: 14px; } .cols { grid-template-columns: minmax(0, 1fr); gap: 36px; } #bar nav { gap: 18px; font-size: 15px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .belt > div, .wet { animation: none; } #page * { transition: none; } }

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Zhan’s Room</title>
+  <meta name="description" content="The portfolio of Ghazanfar Latief, game programmer, on a laptop in a 3D room." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Zhan’s Room" />
+  <meta property="og:description" content="The portfolio of Ghazanfar Latief, game programmer, on a laptop in a 3D room." />
+  <meta property="og:image" content="%VITE_SITE%assets/images/share.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Ghazanfar Latief, Game Programmer, beside Kuro the robot cat ninja" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="./zhan.svg" type="image/svg+xml" />
+</head>
+<body>
+  <canvas id="c" aria-label="Zhan’s room in 3D, with the portfolio on the laptop screen"></canvas>
+  <div id="fade" aria-hidden="true"></div>
+  <button id="sound" type="button" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.500V5.500L7.500 9.500z"/><path class="on" d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="off" d="m16 9.500 5 5m0-5-5 5"/></svg></button>
+  <div id="dots"></div>
+  <aside id="card" hidden aria-live="polite"></aside>
+  <noscript>This page needs JavaScript.</noscript>
+  <script type="module" src="/src/rooms/main.ts"></script>
+</body>
+</html>
